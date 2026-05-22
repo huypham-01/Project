@@ -87,6 +87,17 @@ class _AllWorkScreenState extends State<AllWorkScreen> {
                         provider.setStatusFilter(null);
                         Navigator.pop(context);
                       },
+                      style: TextButton.styleFrom(
+                        backgroundColor: Colors.blue,
+                        foregroundColor: Colors.white, // màu chữ
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 8,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                      ),
                       child: Text(t.common_clear),
                     ),
                 ],
@@ -102,11 +113,22 @@ class _AllWorkScreenState extends State<AllWorkScreen> {
                 ...provider.availableStatuses.map((status) {
                   final isSelected = provider.selectedStatus == status;
                   return ListTile(
-                    title: Text(status),
+                    title: Text(
+                      status,
+                      style: TextStyle(
+                        fontWeight: isSelected
+                            ? FontWeight.w600
+                            : FontWeight.normal,
+                        color: isSelected ? Colors.blue : Colors.black,
+                      ),
+                    ),
                     trailing: isSelected
                         ? const Icon(Icons.check, color: Colors.blue)
                         : null,
                     selected: isSelected,
+                    selectedTileColor: Colors.blue.withOpacity(
+                      0.08,
+                    ), // 👈 nền khi active
                     onTap: () {
                       provider.setStatusFilter(status);
                       Navigator.pop(context);
@@ -168,6 +190,12 @@ class _AllWorkScreenState extends State<AllWorkScreen> {
                         provider.setDateFilter(DateFilterOption.all);
                         Navigator.pop(context);
                       },
+                      style: TextButton.styleFrom(
+                        backgroundColor: Colors.blue,
+                        foregroundColor: Colors.white,
+                        disabledBackgroundColor: Colors.blue.withOpacity(0.4),
+                        disabledForegroundColor: Colors.white70,
+                      ),
                       child: Text(t.common_clear),
                     ),
                 ],
@@ -182,11 +210,22 @@ class _AllWorkScreenState extends State<AllWorkScreen> {
               children: DateFilterOption.values.map((option) {
                 final isSelected = provider.selectedDateFilter == option;
                 return ListTile(
-                  title: Text(option.label),
+                  title: Text(
+                    option.label,
+                    style: TextStyle(
+                      fontWeight: isSelected
+                          ? FontWeight.w600
+                          : FontWeight.normal,
+                      color: isSelected ? Colors.blue : Colors.black,
+                    ),
+                  ),
                   trailing: isSelected
                       ? const Icon(Icons.check, color: Colors.blue)
                       : null,
                   selected: isSelected,
+                  selectedTileColor: Colors.blue.withOpacity(
+                    0.08,
+                  ), // 👈 màu nền mềm khi active
                   onTap: () {
                     provider.setDateFilter(option);
                     Navigator.pop(context);

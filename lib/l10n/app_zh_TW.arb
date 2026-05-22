@@ -101,10 +101,10 @@
   "settings_logout": "登出",
   "settings_language": "語言",
   "settings_select_language": "選擇語言",
-  "language_english": "英語",
-  "language_vietnamese": "越南語",
-  "language_chinese_simplified": "中文（簡體）",
-  "language_chinese_traditional": "中文（繁體）",
+  "language_english": "English",
+  "language_vietnamese": "Vietnamese",
+  "language_chinese_simplified": "Chinese (Simplified)",
+  "language_chinese_traditional": "Chinese (Traditional)",
 
   "change_password_title": "更改密碼",
   "change_password_old_label": "舊密碼",
@@ -231,6 +231,22 @@
   "usernameRequired": "請輸入使用者名稱",
   "passwordRequired": "請輸入密碼",
   "signInButton": "登入",
-  "loginSuccess": "登入成功"
+  "loginSuccess": "登入成功",
+
+  "updateDialogTitle": "版本 {version}",
+  "updateDescription": "有新的更新可用！",
+  "updateNow": "立即更新",
+  "downloadingTitle": "正在下載...",
+
+  "project_search_empty_title": "未找到結果",
+  "project_search_empty_desc": "請試試其他關鍵字",
+
+  "errorPickingImage": "選取圖片時發生錯誤",
+  "cannotSelectFile": "無法選取檔案",
+  "updateFailed": "更新失敗",
+  "deleteTaskFailed": "刪除任務失敗",
+  "storageNotAvailable": "儲存空間無法使用",
+  "downloadedFile": "已下載 ${filename}",
+  "downloadFailed": "下載失敗"
 
 }

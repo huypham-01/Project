@@ -101,10 +101,10 @@
   "settings_logout": "Đăng xuất",
   "settings_language": "Ngôn ngữ",
   "settings_select_language": "Chọn ngôn ngữ",
-  "language_english": "Tiếng Anh",
-  "language_vietnamese": "Tiếng Việt",
-  "language_chinese_simplified": "Tiếng Trung (Giản thể)",
-  "language_chinese_traditional": "Tiếng Trung (Phồn thể)",
+  "language_english": "English",
+  "language_vietnamese": "Vietnamese",
+  "language_chinese_simplified": "Chinese (Simplified)",
+  "language_chinese_traditional": "Chinese (Traditional)",
 
   "change_password_title": "Đổi mật khẩu",
   "change_password_old_label": "Mật khẩu cũ",
@@ -231,7 +231,23 @@
   "usernameRequired": "Vui lòng nhập tên đăng nhập",
   "passwordRequired": "Vui lòng nhập mật khẩu",
   "signInButton": "Đăng nhập",
-  "loginSuccess": "Đăng nhập thành công"
+  "loginSuccess": "Đăng nhập thành công",
+
+  "updateDialogTitle": "Phiên bản {version}",
+  "updateDescription": "Đã có bản cập nhật mới!",
+  "updateNow": "Cập nhật ngay",
+  "downloadingTitle": "Đang tải xuống...",
+
+  "project_search_empty_title": "Không tìm thấy kết quả",
+  "project_search_empty_desc": "Hãy thử tìm bằng từ khóa khác",
+
+  "errorPickingImage": "Lỗi khi chọn hình ảnh",
+  "cannotSelectFile": "Không thể chọn tệp",
+  "updateFailed": "Cập nhật thất bại",
+  "deleteTaskFailed": "Xóa công việc thất bại",
+  "storageNotAvailable": "Bộ nhớ không khả dụng",
+  "downloadedFile": "Đã tải xuống ${filename}",
+  "downloadFailed": "Tải xuống thất bại"
 
 
 

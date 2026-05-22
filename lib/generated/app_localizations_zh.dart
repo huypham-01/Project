@@ -312,16 +312,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settings_select_language => '选择语言';
 
   @override
-  String get language_english => '英语';
+  String get language_english => 'English';
 
   @override
-  String get language_vietnamese => '越南语';
+  String get language_vietnamese => 'Vietnamese';
 
   @override
-  String get language_chinese_simplified => '中文（简体）';
+  String get language_chinese_simplified => 'Chinese (Simplified)';
 
   @override
-  String get language_chinese_traditional => '中文（繁体）';
+  String get language_chinese_traditional => 'Chinese (Traditional)';
 
   @override
   String get change_password_title => '修改密码';
@@ -470,7 +470,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get updateFailureStatus => '更新状态失败';
 
   @override
-  String get errorPickingImage => '选择图片出错';
+  String get errorPickingImage => '选择图片时出错';
 
   @override
   String get cannotSelectFile => '无法选择文件';
@@ -625,6 +625,43 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get loginSuccess => '登录成功';
+
+  @override
+  String updateDialogTitle(Object version) {
+    return '版本 $version';
+  }
+
+  @override
+  String get updateDescription => '有新的更新可用！';
+
+  @override
+  String get updateNow => '立即更新';
+
+  @override
+  String get downloadingTitle => '正在下载...';
+
+  @override
+  String get project_search_empty_title => '未找到结果';
+
+  @override
+  String get project_search_empty_desc => '请尝试使用其他关键词搜索';
+
+  @override
+  String get updateFailed => '更新失败';
+
+  @override
+  String get deleteTaskFailed => '删除任务失败';
+
+  @override
+  String get storageNotAvailable => '存储不可用';
+
+  @override
+  String downloadedFile(Object filename) {
+    return '已下载 \$$filename';
+  }
+
+  @override
+  String get downloadFailed => '下载失败';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -935,16 +972,16 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get settings_select_language => '選擇語言';
 
   @override
-  String get language_english => '英語';
+  String get language_english => 'English';
 
   @override
-  String get language_vietnamese => '越南語';
+  String get language_vietnamese => 'Vietnamese';
 
   @override
-  String get language_chinese_simplified => '中文（簡體）';
+  String get language_chinese_simplified => 'Chinese (Simplified)';
 
   @override
-  String get language_chinese_traditional => '中文（繁體）';
+  String get language_chinese_traditional => 'Chinese (Traditional)';
 
   @override
   String get change_password_title => '更改密碼';
@@ -1093,10 +1130,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get updateFailureStatus => '更新狀態失敗';
 
   @override
-  String get errorPickingImage => '選擇圖片失敗';
+  String get errorPickingImage => '選取圖片時發生錯誤';
 
   @override
-  String get cannotSelectFile => '無法選擇檔案';
+  String get cannotSelectFile => '無法選取檔案';
 
   @override
   String get selectAssignees => '選擇執行者';
@@ -1248,4 +1285,41 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get loginSuccess => '登入成功';
+
+  @override
+  String updateDialogTitle(Object version) {
+    return '版本 $version';
+  }
+
+  @override
+  String get updateDescription => '有新的更新可用！';
+
+  @override
+  String get updateNow => '立即更新';
+
+  @override
+  String get downloadingTitle => '正在下載...';
+
+  @override
+  String get project_search_empty_title => '未找到結果';
+
+  @override
+  String get project_search_empty_desc => '請試試其他關鍵字';
+
+  @override
+  String get updateFailed => '更新失敗';
+
+  @override
+  String get deleteTaskFailed => '刪除任務失敗';
+
+  @override
+  String get storageNotAvailable => '儲存空間無法使用';
+
+  @override
+  String downloadedFile(Object filename) {
+    return '已下載 \$$filename';
+  }
+
+  @override
+  String get downloadFailed => '下載失敗';
 }

@@ -231,7 +231,23 @@
   "usernameRequired": "Please enter your username",
   "passwordRequired": "Please enter your password",
   "signInButton": "Sign in",
-  "loginSuccess": "Login successfully"
+  "loginSuccess": "Login successfully",
+
+  "updateDialogTitle": "Version: {version}",
+  "updateDescription": "A new update is available!",
+  "updateNow": "Update now",
+  "downloadingTitle": "Downloading...",
+
+  "project_search_empty_title": "No results found",
+  "project_search_empty_desc": "Try searching with different keywords",
+
+  "errorPickingImage": "Error picking image",
+  "cannotSelectFile": "Cannot select file",
+  "updateFailed": "Update failed",
+  "deleteTaskFailed": "Delete task failed",
+  "storageNotAvailable": "Storage not available",
+  "downloadedFile": "Downloaded ${filename}",
+  "downloadFailed": "Download failed"
 
 
   

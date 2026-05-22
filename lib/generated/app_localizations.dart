@@ -1276,6 +1276,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Login successfully'**
   String get loginSuccess;
+
+  /// No description provided for @updateDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Version: {version}'**
+  String updateDialogTitle(Object version);
+
+  /// No description provided for @updateDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A new update is available!'**
+  String get updateDescription;
+
+  /// No description provided for @updateNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Update now'**
+  String get updateNow;
+
+  /// No description provided for @downloadingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading...'**
+  String get downloadingTitle;
+
+  /// No description provided for @project_search_empty_title.
+  ///
+  /// In en, this message translates to:
+  /// **'No results found'**
+  String get project_search_empty_title;
+
+  /// No description provided for @project_search_empty_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Try searching with different keywords'**
+  String get project_search_empty_desc;
+
+  /// No description provided for @updateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Update failed'**
+  String get updateFailed;
+
+  /// No description provided for @deleteTaskFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete task failed'**
+  String get deleteTaskFailed;
+
+  /// No description provided for @storageNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage not available'**
+  String get storageNotAvailable;
+
+  /// No description provided for @downloadedFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded \${filename}'**
+  String downloadedFile(Object filename);
+
+  /// No description provided for @downloadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Download failed'**
+  String get downloadFailed;
 }
 
 class _AppLocalizationsDelegate

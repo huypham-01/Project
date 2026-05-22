@@ -300,16 +300,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settings_select_language => 'Chọn ngôn ngữ';
 
   @override
-  String get language_english => 'Tiếng Anh';
+  String get language_english => 'English';
 
   @override
-  String get language_vietnamese => 'Tiếng Việt';
+  String get language_vietnamese => 'Vietnamese';
 
   @override
-  String get language_chinese_simplified => 'Tiếng Trung (Giản thể)';
+  String get language_chinese_simplified => 'Chinese (Simplified)';
 
   @override
-  String get language_chinese_traditional => 'Tiếng Trung (Phồn thể)';
+  String get language_chinese_traditional => 'Chinese (Traditional)';
 
   @override
   String get change_password_title => 'Đổi mật khẩu';
@@ -618,4 +618,41 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get loginSuccess => 'Đăng nhập thành công';
+
+  @override
+  String updateDialogTitle(Object version) {
+    return 'Phiên bản $version';
+  }
+
+  @override
+  String get updateDescription => 'Đã có bản cập nhật mới!';
+
+  @override
+  String get updateNow => 'Cập nhật ngay';
+
+  @override
+  String get downloadingTitle => 'Đang tải xuống...';
+
+  @override
+  String get project_search_empty_title => 'Không tìm thấy kết quả';
+
+  @override
+  String get project_search_empty_desc => 'Hãy thử tìm bằng từ khóa khác';
+
+  @override
+  String get updateFailed => 'Cập nhật thất bại';
+
+  @override
+  String get deleteTaskFailed => 'Xóa công việc thất bại';
+
+  @override
+  String get storageNotAvailable => 'Bộ nhớ không khả dụng';
+
+  @override
+  String downloadedFile(Object filename) {
+    return 'Đã tải xuống \$$filename';
+  }
+
+  @override
+  String get downloadFailed => 'Tải xuống thất bại';
 }

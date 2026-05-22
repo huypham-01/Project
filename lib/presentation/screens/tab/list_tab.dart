@@ -429,7 +429,7 @@ class _ListTabState extends State<ListTab> {
 
     return CircleAvatar(
       radius: 10,
-      backgroundColor: Colors.grey.shade200,
+      backgroundColor: Colors.blue.shade200,
       child: Text(
         initials,
         style: const TextStyle(

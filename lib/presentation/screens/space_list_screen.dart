@@ -421,6 +421,31 @@ class _ProjectListScreenState extends State<ProjectListScreen> {
     );
   }
 
+  Widget _buildEmptySearch(AppLocalizations t) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.search_off, size: 72, color: Colors.grey.shade400),
+            const SizedBox(height: 12),
+            Text(
+              t.project_search_empty_title, // "Không tìm thấy kết quả"
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              t.project_search_empty_desc, // "Hãy thử từ khóa khác"
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.grey.shade600),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   // ==========================================================================
   // BUILD
   // ==========================================================================
@@ -435,6 +460,13 @@ class _ProjectListScreenState extends State<ProjectListScreen> {
         final starred = _starredProjects;
         final recent = _recentProjects;
         final all = _allProjects;
+        final isSearchEmpty =
+            _isSearching &&
+            _searchController.text.trim().isNotEmpty &&
+            starred.isEmpty &&
+            recent.isEmpty &&
+            all.isEmpty;
+
         final t = AppLocalizations.of(context)!;
 
         return Scaffold(
@@ -489,6 +521,8 @@ class _ProjectListScreenState extends State<ProjectListScreen> {
             color: Colors.black26,
             child: provider.isLoading && _projectsMap.isEmpty
                 ? const Center(child: CircularProgressIndicator())
+                : isSearchEmpty
+                ? _buildEmptySearch(t)
                 : CustomScrollView(
                     controller: _scrollController,
                     slivers: [

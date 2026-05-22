@@ -630,4 +630,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loginSuccess => 'Login successfully';
+
+  @override
+  String updateDialogTitle(Object version) {
+    return 'Version: $version';
+  }
+
+  @override
+  String get updateDescription => 'A new update is available!';
+
+  @override
+  String get updateNow => 'Update now';
+
+  @override
+  String get downloadingTitle => 'Downloading...';
+
+  @override
+  String get project_search_empty_title => 'No results found';
+
+  @override
+  String get project_search_empty_desc =>
+      'Try searching with different keywords';
+
+  @override
+  String get updateFailed => 'Update failed';
+
+  @override
+  String get deleteTaskFailed => 'Delete task failed';
+
+  @override
+  String get storageNotAvailable => 'Storage not available';
+
+  @override
+  String downloadedFile(Object filename) {
+    return 'Downloaded \$$filename';
+  }
+
+  @override
+  String get downloadFailed => 'Download failed';
 }

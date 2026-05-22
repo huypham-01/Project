@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter_html/flutter_html.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:path_provider/path_provider.dart';
@@ -155,7 +156,7 @@ class _TaskDetailViewState extends State<TaskDetailView> {
       }
     } catch (e) {
       debugPrint('Error picking image: $e');
-      _showErrorSnackbar('Error picking image');
+      _showErrorSnackbar(AppLocalizations.of(context)!.errorPickingImage);
     }
   }
 
@@ -175,7 +176,7 @@ class _TaskDetailViewState extends State<TaskDetailView> {
       await context.read<TaskDetailProvider>().uploadAttachment(filePath);
     } catch (e) {
       debugPrint('Error picking file: $e');
-      _showErrorSnackbar('Cannot select file');
+      _showErrorSnackbar(AppLocalizations.of(context)!.cannotSelectFile);
     }
   }
 
@@ -367,7 +368,6 @@ class _TaskDetailViewState extends State<TaskDetailView> {
     final l10n = AppLocalizations.of(context)!;
 
     final result = await showModalBottomSheet<List<String>>(
-      // ignore: use_build_context_synchronously
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.grey.shade100,
@@ -411,14 +411,27 @@ class _TaskDetailViewState extends State<TaskDetailView> {
                             ),
                           ),
                         ),
-                        TextButton(
-                          onPressed: () =>
-                              Navigator.pop(context, selectedIds.toList()),
-                          child: Text(
-                            l10n.completed_tasks,
-                            style: const TextStyle(
-                              fontWeight: FontWeight.w600,
-                              color: Colors.black87,
+                        Padding(
+                          padding: const EdgeInsets.only(right: 15),
+                          child: TextButton(
+                            onPressed: () =>
+                                Navigator.pop(context, selectedIds.toList()),
+                            style: TextButton.styleFrom(
+                              backgroundColor: Colors.blue,
+                              foregroundColor: Colors.white, // màu chữ
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 8,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                            ),
+                            child: Text(
+                              l10n.completed_tasks,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ),
                         ),
@@ -448,7 +461,7 @@ class _TaskDetailViewState extends State<TaskDetailView> {
                           child: CheckboxListTile(
                             value: checked,
                             controlAffinity: ListTileControlAffinity.leading,
-                            activeColor: Colors.grey.shade700,
+                            activeColor: Colors.blue.shade700,
                             title: Text(
                               user.username,
                               style: const TextStyle(
@@ -480,9 +493,9 @@ class _TaskDetailViewState extends State<TaskDetailView> {
       try {
         await provider.updateAssigneesBulk(result);
       } catch (_) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Update Failed')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(AppLocalizations.of(context)!.updateFailed)),
+        );
       }
     }
   }
@@ -547,13 +560,27 @@ class _TaskDetailViewState extends State<TaskDetailView> {
                             ),
                           ),
                         ),
-                        TextButton(
-                          onPressed: () => Navigator.pop(context, selectedUser),
-                          child: Text(
-                            l10n.completed_tasks,
-                            style: const TextStyle(
-                              fontWeight: FontWeight.w600,
-                              color: Colors.black87,
+                        Padding(
+                          padding: const EdgeInsets.only(right: 15),
+                          child: TextButton(
+                            onPressed: () =>
+                                Navigator.pop(context, selectedUser),
+                            style: TextButton.styleFrom(
+                              backgroundColor: Colors.blue,
+                              foregroundColor: Colors.white,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 16,
+                                vertical: 10,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                            ),
+                            child: Text(
+                              l10n.completed_tasks,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ),
                         ),
@@ -689,7 +716,7 @@ class _TaskDetailViewState extends State<TaskDetailView> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: Text(t.cancelAction),
+            child: Text(t.cancelAction, style: TextStyle(color: Colors.grey)),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
@@ -715,19 +742,20 @@ class _TaskDetailViewState extends State<TaskDetailView> {
     } catch (e) {
       if (!mounted) return;
 
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Delete task failed')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context)!.deleteTaskFailed)),
+      );
     }
   }
 
   Future<void> _downloadAttachment(AttachmentEntity attachment) async {
+    final t = AppLocalizations.of(context)!;
     try {
       final dio = Dio();
 
       // Lấy thư mục Download
       final dir = await getExternalStorageDirectory();
-      if (dir == null) throw Exception('Storage not available');
+      if (dir == null) throw Exception(t.storageNotAvailable);
 
       final downloadPath =
           '${dir.path.split('Android')[0]}Download/${attachment.filename}';
@@ -739,12 +767,12 @@ class _TaskDetailViewState extends State<TaskDetailView> {
       );
 
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Downloaded ${attachment.filename}')),
+        SnackBar(content: Text(t.downloadedFile(attachment.filename))),
       );
     } catch (e) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('Download failed')));
+      ).showSnackBar(SnackBar(content: Text(t.downloadFailed)));
     }
   }
 
@@ -858,8 +886,12 @@ class _TaskDetailViewState extends State<TaskDetailView> {
     }
   }
 
-  Widget _buildAppBarIcon(IconData icon, {double size = 20}) {
-    return Icon(icon, size: size, color: Colors.black87);
+  Widget _buildAppBarIcon(
+    IconData icon, {
+    double size = 20,
+    bool isdelete = false,
+  }) {
+    return Icon(icon, size: size, color: isdelete ? Colors.red : Colors.black);
   }
 
   Widget _buildSectionHeader(IconData icon, String title, {Widget? trailing}) {
@@ -1626,13 +1658,17 @@ class _TaskDetailViewState extends State<TaskDetailView> {
           elevation: 0,
           surfaceTintColor: Colors.white,
           leading: IconButton(
-            icon: _buildAppBarIcon(Icons.arrow_back_ios_new, size: 18),
+            icon: _buildAppBarIcon(
+              Icons.arrow_back_ios_new,
+              size: 18,
+              isdelete: false,
+            ),
             onPressed: () => Navigator.pop(context, true),
           ),
           title: Text(widget.taskKey),
           actions: [
             IconButton(
-              icon: _buildAppBarIcon(Icons.delete_outline),
+              icon: _buildAppBarIcon(Icons.delete_outline, isdelete: true),
               onPressed: () {
                 _confirmDeleteTask(widget.taskKey);
               },
@@ -1730,6 +1766,7 @@ class _TaskDetailViewState extends State<TaskDetailView> {
                           try {
                             await provider.updateStatus(newStatus);
                           } catch (_) {
+                            if (!mounted) return;
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(content: Text(t.updateFailureStatus)),
                             );
@@ -1796,18 +1833,26 @@ class _TaskDetailViewState extends State<TaskDetailView> {
                             _descriptionFocus.requestFocus();
                           });
                         },
-                        child: Text(
-                          task.description?.isNotEmpty == true
-                              ? task.description!
-                              : t.addDescriptionHint,
-                          style: TextStyle(
-                            color: task.description?.isNotEmpty == true
-                                ? Colors.black87
-                                : Colors.grey.shade400,
-                            fontSize: 14,
-                            height: 1.4,
-                          ),
-                        ),
+                        child: task.description?.isNotEmpty == true
+                            ? Html(
+                                data: task.description!,
+                                style: {
+                                  "body": Style(
+                                    margin: Margins.zero,
+                                    padding: HtmlPaddings.zero,
+                                    fontSize: FontSize(14),
+                                    lineHeight: const LineHeight(1.4),
+                                    color: Colors.black87,
+                                  ),
+                                },
+                              )
+                            : Text(
+                                t.addDescriptionHint,
+                                style: TextStyle(
+                                  color: Colors.grey.shade400,
+                                  fontSize: 14,
+                                ),
+                              ),
                       )
                     // ===== Edit mode =====
                     else
@@ -1950,7 +1995,7 @@ class _TaskDetailViewState extends State<TaskDetailView> {
                           children: [
                             CircleAvatar(
                               radius: 14,
-                              backgroundColor: Colors.grey.shade300,
+                              backgroundColor: Colors.blue.shade300,
                               child: Text(
                                 task.reporterName?.isNotEmpty == true
                                     ? task.reporterName![0].toUpperCase()
@@ -2453,7 +2498,10 @@ class _TaskDetailViewState extends State<TaskDetailView> {
                                         _commentController.clear();
                                         _commentFocus.unfocus();
                                       },
-                                      child: Text(t.cancelAction),
+                                      child: Text(
+                                        t.cancelAction,
+                                        style: TextStyle(color: Colors.grey),
+                                      ),
                                     ),
                                     const SizedBox(width: 8),
                                     ElevatedButton(

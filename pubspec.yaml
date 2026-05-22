@@ -55,6 +55,9 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   shimmer: ^3.0.0
+  open_filex: ^4.7.0
+  package_info_plus: ^9.0.0
+  flutter_html: ^3.0.0
 
 dev_dependencies:
   flutter_test:

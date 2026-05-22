@@ -365,7 +365,7 @@ class _TaskCard extends StatelessWidget {
   Widget _assignees(List<UserEntity> assignees, BuildContext context) {
     if (assignees.isEmpty) {
       return Text(
-        AppLocalizations.of(context)!.task_no_due_date,
+        AppLocalizations.of(context)!.task_unassigned,
         style: const TextStyle(fontSize: 13, color: Colors.grey),
       );
     }
@@ -403,10 +403,14 @@ class _TaskCard extends StatelessWidget {
 
     return CircleAvatar(
       radius: 10,
-      backgroundColor: Colors.grey.shade200,
+      backgroundColor: Colors.blue.shade200,
       child: Text(
         initials,
-        style: const TextStyle(fontSize: 9, fontWeight: FontWeight.w600),
+        style: const TextStyle(
+          fontSize: 9,
+          fontWeight: FontWeight.w600,
+          color: Colors.black,
+        ),
       ),
     );
   }

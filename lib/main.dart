@@ -26,6 +26,7 @@ import 'package:todo/presentation/providers/type_provider.dart';
 import 'package:todo/services/fcm_service.dart';
 import 'package:todo/services/network_service.dart';
 import 'package:todo/services/secure_storage_service.dart';
+import 'package:todo/services/update_service.dart';
 import 'core/constants/helper.dart';
 import 'data/datasource/auth_remote_datasource.dart';
 import 'data/datasource/notification_remote_datasource.dart';
@@ -53,6 +54,8 @@ import 'presentation/providers/ranking_provider.dart';
 import 'presentation/providers/space_dashboard_provider.dart';
 import 'presentation/providers/task_all_provider.dart';
 import 'presentation/providers/task_provider.dart';
+
+final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -88,7 +91,41 @@ void main() async {
     }
   });
 
-  runApp(MyApp(isAuthenticated: isAuthenticated));
+  runApp(AppRoot(isAuthenticated: isAuthenticated));
+}
+
+class AppRoot extends StatefulWidget {
+  final bool isAuthenticated;
+  const AppRoot({super.key, required this.isAuthenticated});
+
+  @override
+  State<AppRoot> createState() => _AppRootState();
+}
+
+class _AppRootState extends State<AppRoot> {
+  bool _checkedUpdate = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    // đảm bảo chỉ check 1 lần
+    if (!_checkedUpdate) {
+      _checkedUpdate = true;
+
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final context = navigatorKey.currentContext;
+        if (context != null) {
+          UpdateService.checkForUpdate(context);
+        }
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MyApp(isAuthenticated: widget.isAuthenticated);
+  }
 }
 
 class MyApp extends StatelessWidget {
@@ -192,6 +229,7 @@ class MyApp extends StatelessWidget {
       child: Builder(
         builder: (context) {
           return MaterialApp(
+            navigatorKey: navigatorKey,
             debugShowCheckedModeBanner: false,
             locale: context.watch<LanguageProvider>().locale,
             supportedLocales: const [
